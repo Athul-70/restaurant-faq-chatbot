@@ -1,0 +1,23 @@
+question,intent
+When do you open on Saturday?,opening_hours
+Is the kitchen still open at 10 pm?,opening_hours
+Can I reserve a spot for dinner?,reservation
+We are six people and want to book,reservation
+Got anything for vegans?,vegetarian_vegan
+Is there a vegetarian lasagne?,vegetarian_vegan
+Do you take contactless cards?,payment_methods
+Can I pay in cash?,payment_methods
+Can you deliver to Antakalnis?,delivery_takeaway
+I'd like to order takeaway,delivery_takeaway
+What's the address?,location
+Is there somewhere to park?,parking
+Anything without gluten?,allergens_gluten_free
+Are toddlers allowed?,children
+Can my puppy come along?,pets
+Can we book the whole place for a company party?,private_events
+Is there internet access?,wifi
+How much will dinner for two cost?,prices
+What is the capital of France?,out_of_scope
+Can you recommend a good movie?,out_of_scope
+How do I fix my laptop?,out_of_scope
+What's the exchange rate of the dollar?,out_of_scope

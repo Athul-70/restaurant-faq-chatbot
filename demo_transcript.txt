@@ -1,0 +1,27 @@
+Trattoria Verde FAQ bot (Naive Bayes). Type 'quit' to exit.
+
+You: Bot: Hello! I am the Trattoria Verde assistant. Ask me about opening hours, reservations, the menu, payment, delivery and more.
+     [intent=greeting | best=greeting p=0.43 | known=1.00 | fixes={}]
+
+You: Bot: We are open Tuesday to Sunday from 12:00 to 22:00. The kitchen takes last orders at 21:30. We are closed on Mondays.
+     [intent=opening_hours | best=opening_hours p=0.99 | known=0.50 | fixes={}]
+
+You: Bot: You can book a table online on our website (trattoria-verde.example/booking) or by phone at +370 600 00000. Reservations are accepted up to 30 days in advance. Groups of 8 or more people must book by phone.
+     [intent=reservation | best=reservation p=0.97 | known=1.00 | fixes={}]
+
+You: Bot: Yes! Our menu has several vegetarian dishes (marked V) and vegan dishes (marked VG), for example the vegan mushroom risotto and the margherita pizza with vegan cheese.
+     [intent=vegetarian_vegan | best=vegetarian_vegan p=0.98 | known=1.00 | fixes={}]
+
+You: Bot: We accept cash, Visa and Mastercard bank cards, Apple Pay and Google Pay. We do not accept cheques.
+     [intent=payment_methods | best=payment_methods p=0.97 | known=0.67 | fixes={}]
+
+You: Bot: Yes. We deliver through Wolt within 5 km of the restaurant, and you can order takeaway by phone (+370 600 00000) and pick it up yourself.
+     [intent=delivery_takeaway | best=delivery_takeaway p=0.73 | known=0.50 | fixes={}]
+
+You: Bot: There is no private parking, but there is a paid public car park 200 m away on Example Square. We recommend public transport or a taxi in the evenings.
+     [intent=parking | best=parking p=0.78 | known=1.00 | fixes={}]
+
+You: Bot: Sorry, I don't have that information. I can answer questions about opening hours, reservations, menu options, allergens, payment, delivery, location, parking, children, pets, events, Wi-Fi and prices. For anything else please call us at +370 600 00000.
+     [intent=FALLBACK | best=opening_hours p=0.47 | known=0.17 | fixes={}]
+
+You: 

@@ -1,0 +1,238 @@
+{
+  "restaurant": "Trattoria Verde (fictional)",
+  "source": "Self-created teaching knowledge base for a fictional Italian restaurant in Vilnius. All facts, names, phone numbers and addresses are invented; no personal information is included.",
+  "version": "1.0",
+  "intents": [
+    {
+      "tag": "opening_hours",
+      "answer": "We are open Tuesday to Sunday from 12:00 to 22:00. The kitchen takes last orders at 21:30. We are closed on Mondays.",
+      "patterns": [
+        "When are you open?",
+        "What time do you open?",
+        "What time do you close?",
+        "Are you open on Mondays?",
+        "Are you open today?",
+        "When does the restaurant close?",
+        "What are the working hours?",
+        "Business hours please",
+        "Until what time is the kitchen open?",
+        "What time is last order?",
+        "Are you open on weekends?",
+        "Which days are you closed?",
+        "Can I come for lunch at noon?",
+        "Is the restaurant open late in the evening?"
+      ]
+    },
+    {
+      "tag": "reservation",
+      "answer": "You can book a table online on our website (trattoria-verde.example/booking) or by phone at +370 600 00000. Reservations are accepted up to 30 days in advance. Groups of 8 or more people must book by phone.",
+      "patterns": [
+        "Can I book a table?",
+        "How do I reserve a table?",
+        "I want to book a table for two",
+        "Do I need a reservation?",
+        "Do you take bookings?",
+        "Is it possible to reserve online?",
+        "How far in advance can I book?",
+        "Booking for a group of ten people",
+        "Can I reserve by phone?",
+        "I would like to make a booking",
+        "Where can I reserve a table for tomorrow evening?",
+        "Do you accept walk-ins or only reservations?"
+      ]
+    },
+    {
+      "tag": "vegetarian_vegan",
+      "answer": "Yes! Our menu has several vegetarian dishes (marked V) and vegan dishes (marked VG), for example the vegan mushroom risotto and the margherita pizza with vegan cheese.",
+      "patterns": [
+        "Do you have vegan options?",
+        "Is there vegetarian food?",
+        "Are there meat-free meals?",
+        "I am vegan, what can I eat?",
+        "Do you serve plant-based dishes?",
+        "Which dishes are vegetarian?",
+        "Can I order a vegan pizza?",
+        "I am a vegetarian",
+        "Any dishes without meat or fish?",
+        "Do you have a vegetarian menu?",
+        "Is the risotto vegan?"
+      ]
+    },
+    {
+      "tag": "payment_methods",
+      "answer": "We accept cash, Visa and Mastercard bank cards, Apple Pay and Google Pay. We do not accept cheques.",
+      "patterns": [
+        "Can I pay by card?",
+        "Do you take cash?",
+        "Do you accept Visa?",
+        "Do you accept Mastercard?",
+        "Can I use Apple Pay?",
+        "Is Google Pay accepted?",
+        "How can I pay?",
+        "Which cards do you accept?",
+        "Is contactless payment possible?",
+        "Do you take cheques?",
+        "Can I pay with a credit card?",
+        "Payment options"
+      ]
+    },
+    {
+      "tag": "delivery_takeaway",
+      "answer": "Yes. We deliver through Wolt within 5 km of the restaurant, and you can order takeaway by phone (+370 600 00000) and pick it up yourself.",
+      "patterns": [
+        "Do you deliver?",
+        "Can I order food home?",
+        "Is home delivery available?",
+        "Do you do takeaway?",
+        "Can I order food to go?",
+        "Are you on Wolt?",
+        "How far do you deliver?",
+        "Can I pick up my order?",
+        "Can I order for delivery to my office?",
+        "Do you have take out?",
+        "Delivery service"
+      ]
+    },
+    {
+      "tag": "location",
+      "answer": "Trattoria Verde is located at Example Street 12, Vilnius Old Town, about a 5-minute walk from the Cathedral Square.",
+      "patterns": [
+        "Where are you located?",
+        "What is your address?",
+        "How do I get to the restaurant?",
+        "Where is the restaurant?",
+        "Which street are you on?",
+        "Are you in the old town?",
+        "Directions to the restaurant",
+        "Where can I find you?",
+        "How far are you from the city centre?"
+      ]
+    },
+    {
+      "tag": "parking",
+      "answer": "There is no private parking, but there is a paid public car park 200 m away on Example Square. We recommend public transport or a taxi in the evenings.",
+      "patterns": [
+        "Is there parking?",
+        "Where can I park my car?",
+        "Do you have a car park?",
+        "Is parking free?",
+        "Can I park near the restaurant?",
+        "I am coming by car, where do I leave it?",
+        "Parking nearby"
+      ]
+    },
+    {
+      "tag": "allergens_gluten_free",
+      "answer": "Allergens are listed next to every dish on the menu. We offer gluten-free pasta and pizza base on request. Please tell your waiter about any allergy before ordering.",
+      "patterns": [
+        "Do you have gluten-free food?",
+        "I have a nut allergy",
+        "Is there gluten-free pasta?",
+        "I am allergic to lactose",
+        "Where can I see the allergens?",
+        "Do you cater for coeliacs?",
+        "Are the dishes safe for people with allergies?",
+        "Do you have lactose-free options?",
+        "Is there a gluten-free pizza?"
+      ]
+    },
+    {
+      "tag": "children",
+      "answer": "Children are very welcome. We have a kids' menu (small pasta, pizza and dessert), high chairs and a baby changing table.",
+      "patterns": [
+        "Is the restaurant child friendly?",
+        "Do you have a kids menu?",
+        "Do you have high chairs?",
+        "Can I bring my children?",
+        "Are kids welcome?",
+        "Is there a baby changing table?",
+        "Food for children"
+      ]
+    },
+    {
+      "tag": "pets",
+      "answer": "Dogs are welcome on our summer terrace. Inside the restaurant only assistance dogs are allowed.",
+      "patterns": [
+        "Can I bring my dog?",
+        "Are pets allowed?",
+        "Is the restaurant dog friendly?",
+        "Can animals come inside?",
+        "Do you allow cats?",
+        "Can my dog sit on the terrace?"
+      ]
+    },
+    {
+      "tag": "private_events",
+      "answer": "Yes, we host birthdays, corporate dinners and other private events for up to 40 guests. Please email events@trattoria-verde.example for a set menu offer.",
+      "patterns": [
+        "Can I rent the restaurant for a party?",
+        "Do you host birthday parties?",
+        "Do you organise corporate events?",
+        "Can we have a private event?",
+        "Is there a private room?",
+        "Do you do set menus for groups?",
+        "Can we celebrate a wedding anniversary there?"
+      ]
+    },
+    {
+      "tag": "wifi",
+      "answer": "Yes, free Wi-Fi is available for guests. Ask your waiter for the password.",
+      "patterns": [
+        "Do you have wifi?",
+        "Is there free internet?",
+        "What is the wifi password?",
+        "Is wi-fi available?",
+        "Can I connect to the internet?"
+      ]
+    },
+    {
+      "tag": "prices",
+      "answer": "Starters cost about €6–10, pasta and pizza €11–16, and main courses €15–24. The full menu with prices is on our website.",
+      "patterns": [
+        "How expensive is it?",
+        "What are your prices?",
+        "How much does a pizza cost?",
+        "Is the restaurant expensive?",
+        "What is the average bill?",
+        "Price range",
+        "How much is a main course?",
+        "Is it cheap to eat there?"
+      ]
+    },
+    {
+      "tag": "greeting",
+      "answer": "Hello! I am the Trattoria Verde assistant. Ask me about opening hours, reservations, the menu, payment, delivery and more.",
+      "patterns": [
+        "Hello",
+        "Hi",
+        "Hey there",
+        "Good morning",
+        "Good evening",
+        "Hi, can you help me?"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "answer": "Goodbye and buon appetito! We hope to see you soon.",
+      "patterns": [
+        "Bye",
+        "Goodbye",
+        "See you later",
+        "That's all, bye",
+        "Have a nice day"
+      ]
+    },
+    {
+      "tag": "thanks",
+      "answer": "You're welcome! Anything else I can help with?",
+      "patterns": [
+        "Thank you",
+        "Thanks a lot",
+        "Thanks for the help",
+        "Great, thanks",
+        "Cheers"
+      ]
+    }
+  ],
+  "fallback_answer": "Sorry, I don't have that information. I can answer questions about opening hours, reservations, menu options, allergens, payment, delivery, location, parking, children, pets, events, Wi-Fi and prices. For anything else please call us at +370 600 00000."
+}

@@ -1,0 +1,69 @@
+"""Naive Bayes intent classifier for the restaurant FAQ.
+
+Pipeline: question -> normalise (typo correction + stemming) -> bag of words (uni+bigrams)
+-> Multinomial Naive Bayes -> intent + probability -> answer, or a fallback when the
+question looks out of scope.
+"""
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.pipeline import Pipeline
+
+from .preprocess import Normalizer
+
+DATA = Path(__file__).resolve().parent.parent / "data" / "faq.json"
+
+
+@dataclass
+class Reply:
+    answer: str
+    intent: str | None          # None = fallback
+    confidence: float
+    predicted: str              # best intent even when rejected
+    known_ratio: float
+    corrections: dict = field(default_factory=dict)
+
+
+class FAQChatbot:
+    def __init__(self, data_path: str | Path = DATA, threshold: float = 0.40,
+                 min_known_ratio: float = 0.5, alpha: float = 0.1):
+        self.kb = json.loads(Path(data_path).read_text(encoding="utf-8"))
+        self.answers = {i["tag"]: i["answer"] for i in self.kb["intents"]}
+        self.fallback = self.kb["fallback_answer"]
+        self.threshold = threshold
+        self.min_known_ratio = min_known_ratio
+
+        texts, labels = [], []
+        for intent in self.kb["intents"]:
+            for p in intent["patterns"]:
+                texts.append(p)
+                labels.append(intent["tag"])
+        self.training_texts = texts
+
+        self.normalizer = Normalizer().fit(texts)
+        self.model = Pipeline([
+            ("bow", CountVectorizer(analyzer=self._features)),   # unigrams + bigrams
+            ("nb", MultinomialNB(alpha=alpha)),
+        ])
+        self.model.fit(texts, labels)
+
+    def _features(self, text: str) -> list[str]:
+        toks = self.normalizer.analyse(text)["tokens"]
+        return toks + [f"{a}_{b}" for a, b in zip(toks, toks[1:])]
+
+    def ask(self, question: str) -> Reply:
+        info = self.normalizer.analyse(question)
+        probs = self.model.predict_proba([question])[0]
+        best = probs.argmax()
+        intent = self.model.classes_[best]
+        conf = float(probs[best])
+
+        in_scope = info["n_known"] > 0 and info["known_ratio"] >= self.min_known_ratio
+        if in_scope and conf >= self.threshold:
+            return Reply(self.answers[intent], intent, conf, intent,
+                         info["known_ratio"], info["corrections"])
+        return Reply(self.fallback, None, conf, intent,
+                     info["known_ratio"], info["corrections"])
