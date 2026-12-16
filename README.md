@@ -17,7 +17,7 @@ question ─► normalise ─► bag of words ─► Naive Bayes ─► intent +
 
 | Path | Contents |
 |---|---|
-| `data/faq.json` | Knowledge base: 16 intents, one answer each, 5–14 training phrasings per intent (148 in total), fallback answer, data source |
+| `data/faq.json` | Knowledge base: 16 intents, one answer each, 5–14 training phrasings per intent (134 in total), fallback answer, data source |
 | `data/validation.csv` | 22 held-out phrasings (18 in-domain + 4 out-of-domain), used only to choose the hyper-parameters |
 | `chatbot/preprocess.py` | Tokenisation, slang expansion (`u`→`you`), typo correction against the training vocabulary (`difflib`), light stemming |
 | `chatbot/bot.py` | `FAQChatbot`: CountVectorizer + MultinomialNB, confidence threshold, out-of-scope check |
