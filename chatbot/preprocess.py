@@ -8,7 +8,7 @@ STOPWORDS = {
     "in", "on", "at", "for", "with", "and", "or", "there", "this", "that", "what", "which",
     "how", "please", "any", "anything", "some", "have", "has", "get", "if", "so", "too",
     "like", "want", "need", "s", "d", "m", "ll", "re", "ve", "just", "also", "by", "from",
-    "about", "up", "out", "i'm", "its", "here",
+    "about", "up", "i'm", "its", "here",
     "am", "pm",  # times of day carry no intent information
 }
 

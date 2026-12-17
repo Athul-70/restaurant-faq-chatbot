@@ -25,7 +25,7 @@ def main():
         r = bot.ask(q)
         print(f"Bot: {r.answer}")
         if debug:
-            print(f"     [intent={r.intent or 'FALLBACK'} | best={r.predicted} "
+            print(f"     [intent={r.intent or ('FALLBACK' if r.answer == bot.fallback else 'REFUSAL')} | best={r.predicted} "
                   f"p={r.confidence:.2f} | known={r.known_ratio:.2f} | fixes={r.corrections}]")
         print()
 

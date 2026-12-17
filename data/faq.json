@@ -1,7 +1,7 @@
 {
   "restaurant": "Trattoria Verde (fictional)",
   "source": "Self-created teaching knowledge base for a fictional Italian restaurant in Vilnius. All facts, names, phone numbers and addresses are invented; no personal information is included.",
-  "version": "1.1",
+  "version": "1.2",
   "intents": [
     {
       "tag": "opening_hours",
@@ -27,6 +27,12 @@
         "How late are you open?",
         "What time does the kitchen close?",
         "Open on Sunday?"
+      ],
+      "keywords": [
+        "opening hours",
+        "Tuesday to Sunday",
+        "closed Monday",
+        "last orders"
       ]
     },
     {
@@ -91,6 +97,14 @@
         "payment",
         "Do you accept card payments?",
         "Cash only?"
+      ],
+      "keywords": [
+        "cash",
+        "Visa",
+        "Mastercard",
+        "Apple Pay",
+        "Google Pay",
+        "card"
       ]
     },
     {
@@ -112,6 +126,14 @@
         "takeaway",
         "Can I order online?",
         "Do you deliver food to my house?"
+      ],
+      "keywords": [
+        "Wolt",
+        "takeaway",
+        "delivery",
+        "pick up",
+        "take out",
+        "food to go"
       ]
     },
     {
@@ -120,7 +142,7 @@
       "patterns": [
         "Where are you located?",
         "What is your address?",
-        "How do I get to the restaurant?",
+        "How can I reach the restaurant?",
         "Where is the restaurant?",
         "Which street are you on?",
         "Are you in the old town?",
@@ -145,6 +167,10 @@
         "Parking nearby",
         "parking",
         "Where do I park?"
+      ],
+      "keywords": [
+        "car park",
+        "parking"
       ]
     },
     {
@@ -165,6 +191,12 @@
         "I have a food allergy",
         "Do your dishes contain nuts?",
         "I am allergic to shellfish"
+      ],
+      "keywords": [
+        "gluten-free pasta",
+        "gluten-free pizza base",
+        "allergy",
+        "allergens"
       ]
     },
     {
@@ -180,6 +212,11 @@
         "Food for children",
         "kids",
         "Children's menu"
+      ],
+      "keywords": [
+        "kids menu",
+        "high chair",
+        "baby changing table"
       ]
     },
     {
@@ -194,6 +231,10 @@
         "Can my dog sit on the terrace?",
         "dogs",
         "Pet friendly?"
+      ],
+      "keywords": [
+        "dog",
+        "assistance dog"
       ]
     },
     {
@@ -252,6 +293,13 @@
         "Good morning",
         "Good evening",
         "Hi, can you help me?"
+      ],
+      "keywords": [
+        "hello",
+        "hi",
+        "hey",
+        "good morning",
+        "good afternoon"
       ]
     },
     {
@@ -262,7 +310,15 @@
         "Goodbye",
         "See you later",
         "That's all, bye",
-        "Have a nice day"
+        "Have a nice day",
+        "Bye bye",
+        "Goodbye for now",
+        "I have to go now",
+        "See you soon"
+      ],
+      "keywords": [
+        "goodbye",
+        "bye"
       ]
     },
     {
@@ -273,7 +329,16 @@
         "Thanks a lot",
         "Thanks for the help",
         "Great, thanks",
-        "Cheers"
+        "Cheers",
+        "Thank you very much",
+        "Much appreciated",
+        "Thanks, that helps",
+        "Perfect, thank you"
+      ],
+      "keywords": [
+        "cheers",
+        "thanks",
+        "thank you"
       ]
     },
     {
@@ -294,6 +359,14 @@
         "Show me the menu",
         "What are your main courses?",
         "Do you have steak?"
+      ],
+      "keywords": [
+        "antipasti",
+        "fresh pasta",
+        "wood-fired pizza",
+        "meat main course",
+        "fish main course",
+        "Italian food"
       ]
     },
     {
@@ -311,6 +384,17 @@
         "Homemade ice cream",
         "Do you have cannoli?",
         "Something sweet after dinner"
+      ],
+      "keywords": [
+        "tiramisu",
+        "panna cotta",
+        "cannoli",
+        "gelato",
+        "ice cream",
+        "vanilla gelato",
+        "pistachio gelato",
+        "chocolate gelato",
+        "dessert"
       ]
     },
     {
@@ -329,6 +413,19 @@
         "Do you have juice?",
         "Alcohol-free cocktails",
         "What can I drink?"
+      ],
+      "keywords": [
+        "wine",
+        "red wine",
+        "white wine",
+        "beer",
+        "cocktail",
+        "Aperol Spritz",
+        "soft drink",
+        "fresh juice",
+        "coffee",
+        "espresso",
+        "cappuccino"
       ]
     },
     {
@@ -342,6 +439,11 @@
         "Disabled access",
         "Is there a step-free entrance?",
         "Accessibility"
+      ],
+      "keywords": [
+        "wheelchair",
+        "step-free entrance",
+        "accessible toilet"
       ]
     },
     {
@@ -355,6 +457,11 @@
         "Outdoor tables",
         "Can I sit in the garden?",
         "Do you have seats outdoors in summer?"
+      ],
+      "keywords": [
+        "terrace",
+        "outdoor seating",
+        "summer terrace"
       ]
     },
     {
@@ -362,11 +469,11 @@
       "answer": "I can answer questions about: opening hours, reservations, the menu, desserts, drinks, vegetarian/vegan food, allergens, prices, payment, delivery and takeaway, location, parking, accessibility, the terrace, children, pets, private events and Wi-Fi. Just ask!",
       "patterns": [
         "help",
-        "What can you do?",
         "What can I ask you?",
         "What do you know?",
         "Which questions can you answer?",
-        "How does this work?"
+        "Which topics do you cover?",
+        "Show me the options"
       ]
     },
     {

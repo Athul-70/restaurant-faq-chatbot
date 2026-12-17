@@ -25,7 +25,7 @@ if q := st.chat_input("Ask about hours, bookings, menu, payment, delivery…"):
     r = bot.ask(q)
     reply = r.answer
     if show_debug:
-        reply += (f"\n\n`intent={r.intent or 'FALLBACK'} · best={r.predicted} · "
+        reply += (f"\n\n`intent={r.intent or ('FALLBACK' if r.answer == bot.fallback else 'REFUSAL')} · best={r.predicted} · "
                   f"p={r.confidence:.2f} · known words={r.known_ratio:.0%}`")
     st.session_state.history += [("user", q), ("assistant", reply)]
     st.chat_message("user").write(q)
