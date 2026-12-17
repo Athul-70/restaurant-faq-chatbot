@@ -97,6 +97,8 @@ confirms the choice on all 72 labelled non-training questions:
 | 0.80 | 51 | 2 | 19 |
 | 0.95 | 42 | 1 | 29 |
 
+![Threshold sweep](docs/threshold_sweep.png)
+
 Around 0.40 the bot gives the most correct answers. Going higher removes only a few more wrong answers, at the cost of
 many unnecessary refusals.
 
