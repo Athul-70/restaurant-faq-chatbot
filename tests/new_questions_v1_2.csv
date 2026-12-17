@@ -1,0 +1,11 @@
+id,group,question,expected_intent,expected_answer
+U01,In-domain,do you have panna cotta,desserts,Yes – desserts include panna cotta.
+U02,In-domain,is there pistachio flavour,desserts,Yes – pistachio gelato.
+U03,In-domain,can I get an aperol spritz,drinks,Yes – cocktails such as Aperol Spritz.
+U04,In-domain,do you have red wine,drinks,Italian wines by the glass or bottle.
+U05,In-domain,do you make wood-fired pizza,menu,Yes – wood-fired pizza is on the menu.
+U06,In-domain,is there a high chair for my baby,children,Yes – high chairs available.
+U07,In-domain,is wolt delivery available,delivery_takeaway,Yes – delivery via Wolt within 5 km.
+U08,In-domain,do you accept google pay,payment_methods,Yes – Google Pay accepted.
+U09,In-domain,any chocolate ice cream,desserts,Yes – chocolate gelato.
+U10,Unanswerable,is there a lunch special today,(none),Specials not in knowledge base.
