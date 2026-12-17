@@ -9,11 +9,13 @@ STOPWORDS = {
     "how", "please", "any", "anything", "some", "have", "has", "get", "if", "so", "too",
     "like", "want", "need", "s", "d", "m", "ll", "re", "ve", "just", "also", "by", "from",
     "about", "up", "out", "i'm", "its", "here",
+    "am", "pm",  # times of day carry no intent information
 }
 
 # Common chat abbreviations expanded before anything else.
 SLANG = {"u": "you", "ur": "your", "pls": "please", "plz": "please", "wat": "what",
-         "wht": "what", "r": "are", "thx": "thanks", "ty": "thanks"}
+         "wht": "what", "r": "are", "thx": "thanks", "ty": "thanks", "im": "i",
+         "whats": "what", "wats": "what", "dont": "do", "u'r": "you"}
 
 _TOKEN = re.compile(r"[a-z0-9]+")
 
@@ -47,7 +49,10 @@ class Normalizer:
     def correct(self, token: str) -> str:
         if token in self.vocab or token in STOPWORDS or len(token) < 3 or token.isdigit():
             return token
-        match = difflib.get_close_matches(token, self.vocab, n=1, cutoff=self.cutoff)
+        # Typos rarely change the first letter; requiring it stops real words that are
+        # simply unknown from being "corrected" into something else (flat -> late).
+        candidates = [w for w in self.vocab if w[0] == token[0]]
+        match = difflib.get_close_matches(token, candidates, n=1, cutoff=self.cutoff)
         return match[0] if match else token
 
     def analyse(self, text: str) -> dict:

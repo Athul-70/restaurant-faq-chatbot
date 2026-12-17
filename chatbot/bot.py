@@ -15,12 +15,13 @@ from sklearn.pipeline import Pipeline
 from .preprocess import Normalizer
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "faq.json"
+REFUSAL_INTENT = "not_in_knowledge_base"   # trained like any intent, answered as a refusal
 
 
 @dataclass
 class Reply:
     answer: str
-    intent: str | None          # None = fallback
+    intent: str | None          # None = fallback / refusal
     confidence: float
     predicted: str              # best intent even when rejected
     known_ratio: float
@@ -62,6 +63,9 @@ class FAQChatbot:
         conf = float(probs[best])
 
         in_scope = info["n_known"] > 0 and info["known_ratio"] >= self.min_known_ratio
+        if in_scope and conf >= self.threshold and intent == REFUSAL_INTENT:
+            return Reply(self.answers[intent], None, conf, intent,
+                         info["known_ratio"], info["corrections"])
         if in_scope and conf >= self.threshold:
             return Reply(self.answers[intent], intent, conf, intent,
                          info["known_ratio"], info["corrections"])

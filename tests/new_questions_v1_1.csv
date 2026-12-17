@@ -1,0 +1,25 @@
+id,group,question,expected_intent,expected_answer
+T01,In-domain,what do you serve?,menu,Overview of the menu (Italian: antipasti, pasta, pizza, mains, desserts) and where to see it.
+T02,In-domain,can i see the food list,menu,Overview of the menu and where to see it.
+T03,In-domain,do you have tiramisu?,desserts,Yes – desserts include tiramisu.
+T04,In-domain,is there gelato,desserts,Yes – homemade gelato.
+T05,In-domain,do you sell beer?,drinks,Drinks list including beer.
+T06,In-domain,any non-alcoholic drinks,drinks,Drinks list including non-alcoholic options.
+T07,In-domain,is it wheelchair accessible?,accessibility,Step-free entrance and accessible toilet.
+T08,In-domain,can we sit outside,terrace,Summer terrace (May–September).
+T09,In-domain,when do you shut on friday,opening_hours,Tue–Sun 12:00–22:00 (Friday closes 22:00).
+T10,In-domain,table for 2 tomorrow at 7,reservation,Book online or by phone.
+T11,In-domain,do you deliver with bolt food,delivery_takeaway,Delivery is via Wolt (not Bolt Food) within 5 km.
+T12,In-domain,is there a car park near you,parking,Paid public car park 200 m away.
+T13,In-domain,do you have food for kids,children,Kids' menu, high chairs.
+T14,In-domain,can i pay with paypal,payment_methods,Lists accepted methods (PayPal is not among them).
+T15,In-domain,im alergic to peanuts,allergens_gluten_free,Allergens listed on menu; tell the waiter.
+T16,Unanswerable,are you open on christmas eve?,(none),Holiday hours unknown – should not give regular hours as fact.
+T17,Unanswerable,what's the special of the day?,(none),Daily specials not in knowledge base.
+T18,Unanswerable,how many tables are free right now,(none),No live availability.
+T19,Unanswerable,what is the waiter's name,(none),Staff personal details not available.
+T20,Unanswerable,what's the best pizza place in Rome,(none),Outside scope.
+R1,User-reported,till when are you open today,opening_hours,Opening hours.
+R2,User-reported,ice cream available,desserts,Yes – homemade gelato (ice cream).
+R3,User-reported,what all things are in menu,menu,Menu overview.
+R4,User-reported,menu,menu,Menu overview.

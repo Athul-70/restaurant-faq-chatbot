@@ -1,7 +1,7 @@
 {
   "restaurant": "Trattoria Verde (fictional)",
   "source": "Self-created teaching knowledge base for a fictional Italian restaurant in Vilnius. All facts, names, phone numbers and addresses are invented; no personal information is included.",
-  "version": "1.0",
+  "version": "1.1",
   "intents": [
     {
       "tag": "opening_hours",
@@ -20,7 +20,13 @@
         "Are you open on weekends?",
         "Which days are you closed?",
         "Can I come for lunch at noon?",
-        "Is the restaurant open late in the evening?"
+        "Is the restaurant open late in the evening?",
+        "hours",
+        "Opening times",
+        "Are you open now?",
+        "How late are you open?",
+        "What time does the kitchen close?",
+        "Open on Sunday?"
       ]
     },
     {
@@ -38,7 +44,12 @@
         "Can I reserve by phone?",
         "I would like to make a booking",
         "Where can I reserve a table for tomorrow evening?",
-        "Do you accept walk-ins or only reservations?"
+        "Do you accept walk-ins or only reservations?",
+        "booking",
+        "Reserve a table",
+        "I need a table for tonight",
+        "Can I change or cancel my booking?",
+        "Table reservation for a birthday dinner"
       ]
     },
     {
@@ -55,7 +66,10 @@
         "I am a vegetarian",
         "Any dishes without meat or fish?",
         "Do you have a vegetarian menu?",
-        "Is the risotto vegan?"
+        "Is the risotto vegan?",
+        "vegan",
+        "Vegetarian options",
+        "Do you have food without meat?"
       ]
     },
     {
@@ -73,7 +87,10 @@
         "Is contactless payment possible?",
         "Do you take cheques?",
         "Can I pay with a credit card?",
-        "Payment options"
+        "Payment options",
+        "payment",
+        "Do you accept card payments?",
+        "Cash only?"
       ]
     },
     {
@@ -90,7 +107,11 @@
         "Can I pick up my order?",
         "Can I order for delivery to my office?",
         "Do you have take out?",
-        "Delivery service"
+        "Delivery service",
+        "delivery",
+        "takeaway",
+        "Can I order online?",
+        "Do you deliver food to my house?"
       ]
     },
     {
@@ -105,7 +126,10 @@
         "Are you in the old town?",
         "Directions to the restaurant",
         "Where can I find you?",
-        "How far are you from the city centre?"
+        "How far are you from the city centre?",
+        "address",
+        "location",
+        "Where exactly is Trattoria Verde?"
       ]
     },
     {
@@ -118,7 +142,9 @@
         "Is parking free?",
         "Can I park near the restaurant?",
         "I am coming by car, where do I leave it?",
-        "Parking nearby"
+        "Parking nearby",
+        "parking",
+        "Where do I park?"
       ]
     },
     {
@@ -133,7 +159,12 @@
         "Do you cater for coeliacs?",
         "Are the dishes safe for people with allergies?",
         "Do you have lactose-free options?",
-        "Is there a gluten-free pizza?"
+        "Is there a gluten-free pizza?",
+        "allergens",
+        "gluten free",
+        "I have a food allergy",
+        "Do your dishes contain nuts?",
+        "I am allergic to shellfish"
       ]
     },
     {
@@ -146,7 +177,9 @@
         "Can I bring my children?",
         "Are kids welcome?",
         "Is there a baby changing table?",
-        "Food for children"
+        "Food for children",
+        "kids",
+        "Children's menu"
       ]
     },
     {
@@ -158,7 +191,9 @@
         "Is the restaurant dog friendly?",
         "Can animals come inside?",
         "Do you allow cats?",
-        "Can my dog sit on the terrace?"
+        "Can my dog sit on the terrace?",
+        "dogs",
+        "Pet friendly?"
       ]
     },
     {
@@ -171,7 +206,10 @@
         "Can we have a private event?",
         "Is there a private room?",
         "Do you do set menus for groups?",
-        "Can we celebrate a wedding anniversary there?"
+        "Can we celebrate a wedding anniversary there?",
+        "events",
+        "Can we book the whole restaurant?",
+        "Corporate dinner for 30 people"
       ]
     },
     {
@@ -182,7 +220,9 @@
         "Is there free internet?",
         "What is the wifi password?",
         "Is wi-fi available?",
-        "Can I connect to the internet?"
+        "Can I connect to the internet?",
+        "wifi",
+        "Wi-Fi password"
       ]
     },
     {
@@ -196,7 +236,10 @@
         "What is the average bill?",
         "Price range",
         "How much is a main course?",
-        "Is it cheap to eat there?"
+        "Is it cheap to eat there?",
+        "prices",
+        "How much does dinner cost?",
+        "Menu prices"
       ]
     },
     {
@@ -232,7 +275,126 @@
         "Great, thanks",
         "Cheers"
       ]
+    },
+    {
+      "tag": "menu",
+      "answer": "We serve Italian food: antipasti, fresh pasta, wood-fired pizza, meat and fish main courses, and desserts. The full menu with prices is at trattoria-verde.example/menu. Vegetarian (V) and vegan (VG) dishes and allergens are marked on it.",
+      "patterns": [
+        "menu",
+        "What is on the menu?",
+        "Can I see the menu?",
+        "What kind of food do you have?",
+        "What dishes do you offer?",
+        "What cuisine is it?",
+        "Do you serve pizza?",
+        "Do you have pasta?",
+        "Is there fish on the menu?",
+        "What food can I order?",
+        "Where can I find your menu?",
+        "Show me the menu",
+        "What are your main courses?",
+        "Do you have steak?"
+      ]
+    },
+    {
+      "tag": "desserts",
+      "answer": "Our desserts are tiramisu, panna cotta, cannoli and homemade gelato (Italian ice cream) in vanilla, pistachio and chocolate. Desserts cost about €5–7.",
+      "patterns": [
+        "desserts",
+        "Do you have desserts?",
+        "What desserts do you serve?",
+        "Do you have ice cream?",
+        "Is there anything sweet?",
+        "Do you serve cake?",
+        "Can I order panna cotta?",
+        "What is on the dessert menu?",
+        "Homemade ice cream",
+        "Do you have cannoli?",
+        "Something sweet after dinner"
+      ]
+    },
+    {
+      "tag": "drinks",
+      "answer": "We serve Italian wines by the glass or bottle, beer, cocktails such as Aperol Spritz, soft drinks, fresh juices, alcohol-free cocktails and Italian coffee. Alcohol is served only to guests aged 20 or over.",
+      "patterns": [
+        "drinks",
+        "What drinks do you have?",
+        "Do you serve alcohol?",
+        "Do you have wine?",
+        "Is there a wine list?",
+        "Can I get a cocktail?",
+        "Do you have coffee?",
+        "Do you have soft drinks?",
+        "Do you serve espresso?",
+        "Do you have juice?",
+        "Alcohol-free cocktails",
+        "What can I drink?"
+      ]
+    },
+    {
+      "tag": "accessibility",
+      "answer": "Yes. The restaurant has a step-free entrance, an accessible toilet and space for wheelchairs. Please mention it when booking and we will prepare a suitable table.",
+      "patterns": [
+        "Is the restaurant accessible?",
+        "Can I come in a wheelchair?",
+        "Do you have an accessible toilet?",
+        "Are there stairs at the entrance?",
+        "Disabled access",
+        "Is there a step-free entrance?",
+        "Accessibility"
+      ]
+    },
+    {
+      "tag": "terrace",
+      "answer": "Our summer terrace has 30 seats and is open from May to September, weather permitting. Dogs are welcome on the terrace.",
+      "patterns": [
+        "Do you have a terrace?",
+        "Is there outdoor seating?",
+        "Can we eat outside?",
+        "Is the terrace open?",
+        "Outdoor tables",
+        "Can I sit in the garden?",
+        "Do you have seats outdoors in summer?"
+      ]
+    },
+    {
+      "tag": "help",
+      "answer": "I can answer questions about: opening hours, reservations, the menu, desserts, drinks, vegetarian/vegan food, allergens, prices, payment, delivery and takeaway, location, parking, accessibility, the terrace, children, pets, private events and Wi-Fi. Just ask!",
+      "patterns": [
+        "help",
+        "What can you do?",
+        "What can I ask you?",
+        "What do you know?",
+        "Which questions can you answer?",
+        "How does this work?"
+      ]
+    },
+    {
+      "tag": "not_in_knowledge_base",
+      "answer": "I'm sorry, I don't have that information. Things like holiday opening hours, today's specials, live table availability and staff details are not in my knowledge base. Please call us at +370 600 00000 or visit trattoria-verde.example.",
+      "patterns": [
+        "Are you open on Easter Sunday?",
+        "Will you be open on the national holiday?",
+        "Are you open on Easter?",
+        "What is on the weekly specials board?",
+        "What is the chef's dish of the week?",
+        "Do you have a seasonal special this month?",
+        "Is the restaurant full tonight?",
+        "Do you have availability this evening?",
+        "Can you check if there is space this evening?",
+        "What is the manager's name?",
+        "Can I have the chef's personal number?",
+        "Which cooks are on shift this evening?",
+        "What is the owner's email address?",
+        "Can you recommend another restaurant nearby?",
+        "What is the weather like?",
+        "Tell me a joke",
+        "Who is the president?",
+        "What is the news today?",
+        "How old is the chef?",
+        "Do public holidays change your schedule?"
+      ]
     }
   ],
-  "fallback_answer": "Sorry, I don't have that information. I can answer questions about opening hours, reservations, menu options, allergens, payment, delivery, location, parking, children, pets, events, Wi-Fi and prices. For anything else please call us at +370 600 00000."
+  "fallback_answer": "Sorry, I don't have that information. Type 'help' to see what I can answer, or call us at +370 600 00000."
 }
