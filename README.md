@@ -6,6 +6,8 @@ No chatbot platform (DialogFlow, Rasa, Bot Framework) is used. The user's questi
 intent with a **Multinomial Naive Bayes** classifier (scikit-learn), and the answer for that intent is
 returned from the knowledge base. Questions the knowledge base cannot answer get a refusal instead of a guess.
 
+**▶ Try it online: https://restaurantchatbotnlp.streamlit.app/** (no installation needed)
+
 ```
 question ─► normalise ─► bag of words ─► Naive Bayes ─► intent + probability ─► answer
             (lower-case,   (unigrams +                    │
