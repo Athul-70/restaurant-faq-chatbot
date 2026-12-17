@@ -6,6 +6,9 @@
    plus 4 "User-reported" questions that failed in a live demo of v1.0.
 4. Fresh questions written before the v1.2 changes (tests/new_questions_v1_2.csv).
 
+Run `python evaluate.py --sweep` to see how the confidence threshold changes the number of
+correct answers, wrong answers and refusals (writes tests/threshold_sweep.csv).
+
 Results are written to tests/results_<set>_v<version>.csv. Intent match is computed
 automatically; the final 0/1 score in the Excel sheet is assigned by hand after reading
 the actual answer. Refusals (fallback or the not_in_knowledge_base intent) count as "(none)".
@@ -90,8 +93,51 @@ def run_set(bot, path, name):
     return out
 
 
+def threshold_sweep(bot, steps=None):
+    """How the confidence threshold trades correct answers against wrong guesses.
+
+    Uses every labelled question that is not training data: validation set, benchmark and both
+    new-question sets (user-reported rows excluded). For each threshold a question ends up as
+      correct  – answered with the expected intent, or correctly refused when unanswerable
+      wrong    – answered with the wrong intent (the harmful case: a confident wrong answer)
+      refused  – an answerable question that got a refusal / fallback (safe but unhelpful)
+    """
+    qs = [(r["question"], r["intent"] if r["intent"] != "out_of_scope" else "(none)")
+          for r in load("data/validation.csv")]
+    for path in ("tests/benchmark.csv", "tests/new_questions_v1_1.csv", "tests/new_questions_v1_2.csv"):
+        qs += [(r["question"], r["expected_intent"]) for r in load(path) if r["group"] != "User-reported"]
+    steps = steps or [round(0.05 * i, 2) for i in range(0, 20)]
+    out = []
+    print(f"Threshold sweep on {len(qs)} labelled questions "
+          f"(min known words fixed at {bot.min_known_ratio:.0%})")
+    print("  threshold  correct  wrong  refused")
+    for th in steps:
+        c = w = ref = 0
+        for q, exp in qs:
+            got = bot.ask(q, threshold=th).intent or "(none)"
+            if got == exp:
+                c += 1
+            elif got == "(none)":
+                ref += 1
+            else:
+                w += 1
+        out.append({"threshold": th, "correct": c, "wrong": w, "refused": ref, "total": len(qs)})
+        mark = "  <- default" if abs(th - bot.threshold) < 1e-9 else ""
+        print(f"  {th:9.2f}  {c:7d}  {w:5d}  {ref:7d}{mark}")
+    with open(ROOT / "tests" / "threshold_sweep.csv", "w", newline="", encoding="utf-8") as f:
+        wtr = csv.DictWriter(f, fieldnames=list(out[0]))
+        wtr.writeheader()
+        wtr.writerows(out)
+    print()
+    return out
+
+
 if __name__ == "__main__":
+    import sys
     bot = FAQChatbot()
+    if "--sweep" in sys.argv:
+        threshold_sweep(bot)
+        sys.exit()
     print(f"Knowledge base version {bot.kb['version']}: {len(bot.answers)} intents, "
           f"{len(bot.training_texts)} training phrasings\n")
     training_self_check(bot)

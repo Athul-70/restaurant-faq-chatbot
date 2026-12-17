@@ -1,45 +1,60 @@
-Trattoria Verde FAQ bot (Naive Bayes). Type 'quit' to exit.
+Trattoria Verde FAQ bot (Naive Bayes intent classifier)
+threshold=0.40  min-known=50%  | type 'help' for topics, '/settings' for options, 'quit' to exit
 
 You: Bot: Hello! I am the Trattoria Verde assistant. Ask me about opening hours, reservations, the menu, payment, delivery and more.
-     [intent=greeting | best=greeting p=0.42 | known=1.00 | fixes={}]
+     [ANSWER: probability 0.68 ≥ threshold 0.40]
+     [top-3: greeting 0.68, drinks 0.02, delivery_takeaway 0.02 | known words 100%]
 
 You: Bot: We are open Tuesday to Sunday from 12:00 to 22:00. The kitchen takes last orders at 21:30. We are closed on Mondays.
-     [intent=opening_hours | best=opening_hours p=1.00 | known=1.00 | fixes={}]
+     [ANSWER: probability 1.00 ≥ threshold 0.40]
+     [top-3: opening_hours 1.00, terrace 0.00, not_in_knowledge_base 0.00 | known words 100%]
 
 You: Bot: You can book a table online on our website (trattoria-verde.example/booking) or by phone at +370 600 00000. Reservations are accepted up to 30 days in advance. Groups of 8 or more people must book by phone.
-     [intent=reservation | best=reservation p=1.00 | known=1.00 | fixes={'reserv': 'reserve', 'tabel': 'table'}]
-
-You: Bot: We serve Italian food: antipasti, fresh pasta, wood-fired pizza, meat and fish main courses, and desserts. The full menu with prices is at trattoria-verde.example/menu. Vegetarian (V) and vegan (VG) dishes and allergens are marked on it.
-     [intent=menu | best=menu p=0.49 | known=1.00 | fixes={}]
-
-You: Bot: Our desserts are tiramisu, panna cotta, cannoli and homemade gelato (Italian ice cream) in vanilla, pistachio and chocolate. Desserts cost about €5–7.
-     [intent=desserts | best=desserts p=1.00 | known=1.00 | fixes={}]
-
-You: Bot: Our desserts are tiramisu, panna cotta, cannoli and homemade gelato (Italian ice cream) in vanilla, pistachio and chocolate. Desserts cost about €5–7.
-     [intent=desserts | best=desserts p=0.56 | known=1.00 | fixes={}]
+     [ANSWER: probability 1.00 ≥ threshold 0.40]
+     [top-3: reservation 1.00, children 0.00, terrace 0.00 | known words 100% | typo fixes {'reserv': 'reserve', 'tabel': 'table'}]
 
 You: Bot: Yes! Our menu has several vegetarian dishes (marked V) and vegan dishes (marked VG), for example the vegan mushroom risotto and the margherita pizza with vegan cheese.
-     [intent=vegetarian_vegan | best=vegetarian_vegan p=1.00 | known=1.00 | fixes={'vegeterian': 'vegetarian', 'vegn': 'vegan'}]
+     [ANSWER: probability 0.94 ≥ threshold 0.40]
+     [top-3: vegetarian_vegan 0.94, delivery_takeaway 0.03, menu 0.02 | known words 100% | typo fixes {'veg': 'vegan', 'foods': 'food'}]
+
+You: Bot: We serve Italian food: antipasti, fresh pasta, wood-fired pizza, meat and fish main courses, and desserts. The full menu with prices is at trattoria-verde.example/menu. Vegetarian (V) and vegan (VG) dishes and allergens are marked on it.
+     [ANSWER: probability 0.49 ≥ threshold 0.40]
+     [top-3: menu 0.49, children 0.18, desserts 0.09 | known words 100%]
+
+You: Bot: Our desserts are tiramisu, panna cotta, cannoli and homemade gelato (Italian ice cream) in vanilla, pistachio and chocolate. Desserts cost about €5–7.
+     [ANSWER: probability 1.00 ≥ threshold 0.40]
+     [top-3: desserts 1.00, wifi 0.00, delivery_takeaway 0.00 | known words 100%]
 
 You: Bot: We accept cash, Visa and Mastercard bank cards, Apple Pay and Google Pay. We do not accept cheques.
-     [intent=payment_methods | best=payment_methods p=1.00 | known=0.67 | fixes={}]
+     [ANSWER: probability 1.00 ≥ threshold 0.40]
+     [top-3: payment_methods 1.00, reservation 0.00, greeting 0.00 | known words 67%]
 
 You: Bot: Yes. We deliver through Wolt within 5 km of the restaurant, and you can order takeaway by phone (+370 600 00000) and pick it up yourself.
-     [intent=delivery_takeaway | best=delivery_takeaway p=0.72 | known=1.00 | fixes={}]
+     [ANSWER: probability 0.72 ≥ threshold 0.40]
+     [top-3: delivery_takeaway 0.72, menu 0.14, greeting 0.01 | known words 100%]
 
 You: Bot: Yes. The restaurant has a step-free entrance, an accessible toilet and space for wheelchairs. Please mention it when booking and we will prepare a suitable table.
-     [intent=accessibility | best=accessibility p=0.99 | known=1.00 | fixes={}]
+     [ANSWER: probability 0.99 ≥ threshold 0.40]
+     [top-3: accessibility 0.99, greeting 0.00, drinks 0.00 | known words 100%]
 
 You: Bot: I'm sorry, I don't have that information. Things like holiday opening hours, today's specials, live table availability and staff details are not in my knowledge base. Please call us at +370 600 00000 or visit trattoria-verde.example.
-     [intent=FALLBACK | best=not_in_knowledge_base p=0.80 | known=0.80 | fixes={}]
+     [REFUSAL: classified as a question the knowledge base cannot answer]
+     [top-3: not_in_knowledge_base 0.91, greeting 0.01, drinks 0.01 | known words 100% | typo fixes {'waiter': 'weather'}]
 
 You: Bot: Sorry, I don't have that information. Type 'help' to see what I can answer, or call us at +370 600 00000.
-     [intent=FALLBACK | best=opening_hours p=0.45 | known=0.33 | fixes={}]
+     [FALLBACK: only 33% of the words are known (minimum 50%)]
+     [top-3: opening_hours 0.44, not_in_knowledge_base 0.19, greeting 0.03 | known words 33%]
+
+You:   settings: threshold=0.95  min-known=50%  debug=on
+
+You: Bot: Sorry, I don't have that information. Type 'help' to see what I can answer, or call us at +370 600 00000.
+     [FALLBACK: probability 0.94 is below the threshold 0.95]
+     [top-3: vegetarian_vegan 0.94, delivery_takeaway 0.03, menu 0.02 | known words 100% | typo fixes {'veg': 'vegan', 'foods': 'food'}]
+
+You:   settings: threshold=0.40  min-known=50%  debug=on
 
 You: Bot: I can answer questions about: opening hours, reservations, the menu, desserts, drinks, vegetarian/vegan food, allergens, prices, payment, delivery and takeaway, location, parking, accessibility, the terrace, children, pets, private events and Wi-Fi. Just ask!
-     [intent=help | best=help p=1.00 | known=1.00 | fixes={}]
+     [HELP: help command]
+     [top-3: help 1.00 | known words 100%]
 
-You: Bot: You're welcome! Anything else I can help with?
-     [intent=thanks | best=thanks p=0.90 | known=1.00 | fixes={}]
-
-You: 
+You: Bot: Goodbye and buon appetito!
