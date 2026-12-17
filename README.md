@@ -19,7 +19,7 @@ Requires **Python 3.10+**.
 
 **Windows (PowerShell)**
 ```powershell
-git clone https://github.com/<your-username>/restaurant-faq-chatbot.git
+git clone https://github.com/Athul-70/restaurant-faq-chatbot.git
 cd restaurant-faq-chatbot
 python -m venv .venv
 .venv\Scripts\activate        # if blocked, run once: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
@@ -28,7 +28,7 @@ pip install -r requirements.txt
 
 **macOS / Linux**
 ```bash
-git clone https://github.com/<your-username>/restaurant-faq-chatbot.git
+git clone https://github.com/Athul-70/restaurant-faq-chatbot.git
 cd restaurant-faq-chatbot
 python3 -m venv .venv
 source .venv/bin/activate
